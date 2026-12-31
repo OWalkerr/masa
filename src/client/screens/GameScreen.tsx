@@ -24,7 +24,8 @@ import { TopBar } from './game/TopBar';
 export function GameScreen({ view }: { view: View }) {
   useWakeLock(view.phase !== 'summary');
   useFxFeedback(view);
-  useMusic(!!view.you?.isHost, view.game?.act ?? 1);
+  // TV bağlıysa müzik yalnızca TV'den çalar (host telefonuyla üst üste binmesin)
+  useMusic(!!view.you?.isHost && !view.tv, view.game?.act ?? 1);
   useVoiceRole(view.you?.isHost && !view.tv ? 'host' : null);
   const g = view.game;
   if (!g) return null;
