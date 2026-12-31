@@ -9,6 +9,7 @@ import { getReduceMotion, setReduceMotion } from '../../fx/motionPref';
 import { navigate } from '../../router';
 import { useMuted } from '../../audio/sound';
 import { useRoom } from '../../store/room';
+import { shareInvite, tvLink } from '../../invite';
 import { EffectSigns } from './Effects';
 import { Pocket } from './Pocket';
 
@@ -81,8 +82,24 @@ function Menu({ view, onClose }: { view: View; onClose: () => void }) {
   const [tikVoice, setTikVoice] = useState(voiceOn);
   const [muted, setMuted] = useMuted();
   const you = view.you!;
+  const toast = useRoom((s) => s.toast);
   return (
     <div className="ink-panel mt-2 flex flex-col gap-1 p-4">
+      {/* Masa kodu: geç gelenler ve TV için oyun sırasında da görünür */}
+      <div className="mb-2 flex items-center justify-between gap-3 rounded-[12px] bg-ink-950 px-4 py-2 shadow-[inset_0_0_0_1px_var(--ash-500)]">
+        <div>
+          <p className="text-[13px] text-bone-dim">Masa kodu</p>
+          <p className="text-[34px] font-extrabold leading-none tracking-[0.18em]" aria-label={`Masa kodu ${view.code.split('').join(' ')}`}>{view.code}</p>
+        </div>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => void shareInvite(view.code, toast)} className="min-h-[48px] rounded-[12px] bg-ink-800 px-3 text-[15px] font-bold shadow-[inset_0_0_0_1px_var(--ash-500)]">
+            Davet et
+          </button>
+          <button type="button" onClick={() => window.open(tvLink(view.code), '_blank')} className="min-h-[48px] rounded-[12px] bg-ink-800 px-3 text-[15px] font-bold shadow-[inset_0_0_0_1px_var(--ash-500)]" aria-label="TV ekranını aç">
+            TV
+          </button>
+        </div>
+      </div>
       <Toggle label="Sessiz" checked={muted} onChange={setMuted} />
       <Toggle label="Hareketi azalt" checked={rm} onChange={(v) => { setReduceMotion(v); setRm(v); }} />
       {you.isHost && <Toggle label="TIK'in sesi (TV yoksa bu telefondan)" checked={tikVoice} onChange={(v) => { setVoiceOn(v); setTikVoice(v); }} />}

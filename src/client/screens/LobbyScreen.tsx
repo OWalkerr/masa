@@ -14,6 +14,7 @@ import { Segmented, Toggle } from '../components/Segmented';
 import { TavernTable } from '../components/TavernTable';
 import { Tik } from '../components/Tik';
 import { navigate } from '../router';
+import { shareInvite } from '../invite';
 import { useRoom } from '../store/room';
 
 export function LobbyScreen({ view }: { view: View }) {
@@ -29,17 +30,7 @@ export function LobbyScreen({ view }: { view: View }) {
 
   const set = (patch: Partial<Settings>) => send({ t: 'updateSettings', patch });
 
-  async function share() {
-    try {
-      if (navigator.share) await navigator.share({ title: 'MASA', text: `Masaya otur: ${view.code}`, url: link });
-      else {
-        await navigator.clipboard.writeText(link);
-        toast('Link kopyalandı.');
-      }
-    } catch {
-      /* kullanıcı vazgeçti */
-    }
-  }
+  const share = () => void shareInvite(view.code, toast);
 
   const enough = seated.length >= MIN_PLAYERS;
 

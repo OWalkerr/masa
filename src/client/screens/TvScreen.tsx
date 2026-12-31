@@ -90,7 +90,7 @@ function TvLobby({ view }: { view: View }) {
         </p>
       </section>
       <section className="flex flex-col items-center">
-        <div className="w-full max-w-[520px] origin-top scale-[1.15]">
+        <div className="w-full max-w-[520px]" style={{ zoom: 1.15 }}>
           <TavernTable players={view.players} youId={null} />
         </div>
         <p className="mt-10 text-[24px] text-bone-dim">Masayı kuran telefonundan “Başlat”a basınca perde açılır.</p>

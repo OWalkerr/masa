@@ -278,3 +278,9 @@ Tarih biçimi: YYYY-AA-GG. Her karar kısa gerekçesiyle.
     - **Mini oyunlar:** `mg-bomb` ve `mg-reflex` hazırlık ekranında, geri sayım köşedeki rozette.
     - **Büyük sürüm:** Tam ekran görseller (`act-`, `bg-`, `poster-bg`) 1600 px olarak da üretilir (`w1600`). TV'de ve afişte bu sürüm kullanılır.
     - **Bekleyenler:** `mg-countdown`, `sys-water`, `sys-final` ve `empty-table` kod tarafında hazır, görselleri bekleniyor. `empty-table` henüz hiçbir ekrana bağlanmadı.
+93. **Masa kodu ve davet (2026-12-31):** Oyun başladıktan sonra masa kodu hiçbir yerde görünmüyordu. Geç gelen birini almak ya da TV'yi sonradan açmak için kod gerekiyordu.
+    - Oyun menüsünün en üstüne masa kodu, "Davet et" ve "TV" düğmeleri eklendi.
+    - Davet mesajı artık kodu da yazıyor ("Masa kodu: XXXX"), link açılmasa bile "Masaya Katıl"a elle girilebilir. Paylaşım yoksa panoya kopyalanır (`src/client/invite.ts`).
+    - TV bağlıyken müzik yalnızca TV'den çalıyor.
+    - TV lobisinde masa `zoom` ile büyütülüyor; 8 kişide alttaki yazıya biniyordu.
+    - 8 kişilik masa (1 kişi + 7 bot) telefonda ve TV'de denendi.
